@@ -17,7 +17,7 @@ RUN CGO_ENABLED=0 go build -trimpath \
 # ~20 MB image, and city is opt-in anyway, so it is opt-in here too:
 #   docker build --build-arg WITH_GEO_CITY=1 .
 # Build with --build-arg WITH_GEO=0 for an image with no geo data at all.
-FROM alpine:3.24 AS geo
+FROM alpine:3.25 AS geo
 ARG WITH_GEO=1
 ARG WITH_GEO_CITY=0
 RUN set -eu; \
