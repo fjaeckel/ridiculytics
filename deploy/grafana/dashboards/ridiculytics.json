@@ -193,8 +193,29 @@
     },
 
     {
+      "id": 34, "type": "timeseries", "title": "Countries over time",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 30 },
+      "description": "Pageviews for the ten countries with the most views in the selected range. Smaller countries are left out.",
+      "interval": "1h",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "drawStyle": "line", "fillOpacity": 0, "lineWidth": 2, "showPoints": "never" }
+        }
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [{
+        "expr": "sum by (country) (increase(ridiculytics_pageviews_by_country_total{site=\"$site\", path=~\"$path\"}[$__interval])) and on (country) topk(10, sum by (country) (increase(ridiculytics_pageviews_by_country_total{site=\"$site\", path=~\"$path\"}[$__range] @ end())))",
+        "legendFormat": "{{country}}"
+      }]
+    },
+
+    {
       "id": 40, "type": "table", "title": "Entry pages",
-      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 30 },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 38 },
       "targets": [{
         "expr": "topk(10, sum by (path) (increase(ridiculytics_entries_total{site=\"$site\"}[$__range])))",
         "instant": true, "format": "table"
@@ -205,7 +226,7 @@
     },
     {
       "id": 41, "type": "table", "title": "Exit pages",
-      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 30 },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 38 },
       "targets": [{
         "expr": "topk(10, sum by (path) (increase(ridiculytics_exits_total{site=\"$site\"}[$__range])))",
         "instant": true, "format": "table"
@@ -216,7 +237,7 @@
     },
     {
       "id": 42, "type": "table", "title": "Goals & custom events",
-      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 30 },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 38 },
       "targets": [{
         "expr": "topk(10, sum by (name) (increase(ridiculytics_events_total{site=\"$site\", path=~\"$path\"}[$__range])))",
         "instant": true, "format": "table"
@@ -228,11 +249,11 @@
 
     {
       "id": 50, "type": "row", "title": "Collector health", "collapsed": true,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 38 },
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 46 },
       "panels": [
         {
           "id": 51, "type": "timeseries", "title": "Share of pageviews folded into __other__",
-          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 39 },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 47 },
           "description": "When this climbs, your breakdowns are increasingly showing __other__ instead of real values. Raise cross_path_cap or add a path_rewrite.",
           "fieldConfig": { "defaults": { "unit": "percentunit", "max": 1 } },
           "targets": [{
@@ -242,7 +263,7 @@
         },
         {
           "id": 52, "type": "timeseries", "title": "Ingest outcomes",
-          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 39 },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 47 },
           "fieldConfig": { "defaults": { "unit": "reqps" } },
           "targets": [{
             "expr": "sum by (result) (rate(ridiculytics_ingest_events_total{site=\"$site\"}[$__rate_interval]))",
@@ -251,7 +272,7 @@
         },
         {
           "id": 53, "type": "timeseries", "title": "Admitted label values",
-          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 47 },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 55 },
           "description": "How full each cardinality cap is. A dimension pinned at its cap is one to tune.",
           "targets": [{
             "expr": "ridiculytics_label_values{site=\"$site\"}",
@@ -260,7 +281,7 @@
         },
         {
           "id": 54, "type": "timeseries", "title": "Queue depth & live sessions",
-          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 47 },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 55 },
           "targets": [
             { "expr": "ridiculytics_queue_depth", "legendFormat": "queue" },
             { "expr": "ridiculytics_sessions_live{site=\"$site\"}", "legendFormat": "live sessions" }
