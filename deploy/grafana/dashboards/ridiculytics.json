@@ -196,7 +196,7 @@
       "id": 34, "type": "timeseries", "title": "Countries over time",
       "gridPos": { "h": 8, "w": 24, "x": 0, "y": 30 },
       "description": "Pageviews for the ten countries with the most views in the selected range. Smaller countries are left out.",
-      "interval": "15m",
+      "interval": "1h",
       "fieldConfig": {
         "defaults": {
           "unit": "short",
